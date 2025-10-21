@@ -1,7 +1,7 @@
 export abstract class BankAccount {
-    private name: string
+    private readonly name: string
     private readonly accountNumber: number
-    balance: number = 0
+    private balance: number = 0 
     private status: boolean = true
 
     constructor(name: string, accountNumber: number){
@@ -9,27 +9,27 @@ export abstract class BankAccount {
         this.accountNumber = accountNumber
     }
 
-    setName = (name: string): void => {
-        this.name = name
-        console.log('Nome alterado com sucesso!');
+    getBalance = (balance: number): void => {
+        this.balance = this.balance + balance
+        console.log(`Você pegou um emprestimo de ${balance} reais`)
     }
 
-    getName = (): string => {
-        return this.name
-    }
-
-    deposit = (): void => {
+    deposit = (balance: number): string => {
         if(this.validateStatus()){
-            console.log('Você depositou');
+            this.balance = balance + this.balance
+            return `Você depositou ${balance} reais`
         }
+
+        throw new Error('Essa conta não existe')
     }
 
-    withdraw = (): void => {
-        console.log('Você sacou');
-    }
-
-    getBalance = (): void => {
-    console.log(this.balance);
+    withdraw = (balance: number): string => {
+        if(this.validateStatus() && this.balance >= balance){
+            this.balance = this.balance - balance
+            return `Você sacou ${balance} reais`
+        } 
+        
+        throw new Error('Saldo insulficiente')
     }
 
     private validateStatus = (): boolean => {

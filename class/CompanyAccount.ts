@@ -6,11 +6,7 @@ export class CompanyAccount extends BankAccount {
         super(name, accountNumber)
     }
 
-    getLoan = (): void => {
-        console.log('Você fez um emprestimo');
-    }
-
-    deposit = (): void => {
-        console.log('A empresa depositou');
+    getLoan = (balance: number): void => {
+        this.getBalance(balance)
     }
 }
