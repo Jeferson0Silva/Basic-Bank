@@ -5,6 +5,7 @@ import { PeopleAccount } from './class/PeopleAccount';
 const vidAccount: VipAccount = new VipAccount('yoda', 1)
 console.log(vidAccount);
 console.log(vidAccount.vipDeposit(10));
+vidAccount.getBalance()
 
 const companyAccount: CompanyAccount = new CompanyAccount('jeferson', 2)
 console.log(companyAccount);

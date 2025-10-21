@@ -9,13 +9,13 @@ export abstract class BankAccount {
         this.accountNumber = accountNumber
     }
 
-    setBalance = (balance: number): void => {
+    readonly setBalance = (balance: number): void => {
         if (this.validateStatus()){
             this.balance = this.balance + balance
         }
     }
 
-    getBalance = (): void => {
+    readonly getBalance = (): void => {
         console.log(this.balance);
     }
 
