@@ -6,7 +6,8 @@ export class CompanyAccount extends BankAccount {
         super(name, accountNumber)
     }
 
-    getLoan = (balance: number): void => {
-        this.getBalance(balance)
+    getLoan = (balance: number): string => {
+        this.setBalance(balance)
+        return `Você fez um emprestimo de ${balance} reais`
     }
 }

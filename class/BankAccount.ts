@@ -9,9 +9,14 @@ export abstract class BankAccount {
         this.accountNumber = accountNumber
     }
 
-    getBalance = (balance: number): void => {
-        this.balance = this.balance + balance
-        console.log(`Você pegou um emprestimo de ${balance} reais`)
+    setBalance = (balance: number): void => {
+        if (this.validateStatus()){
+            this.balance = this.balance + balance
+        }
+    }
+
+    getBalance = (): void => {
+        console.log(this.balance);
     }
 
     deposit = (balance: number): string => {
